@@ -5,7 +5,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-option(USE_RAYMEDIA "Enable raymedia video support" OFF)
+option(USE_RAYMEDIA "Enable raymedia video support" ON)
 option(USE_BOX2D   "Enable Box2D physics support" ON)
 
 file(GLOB SOURCES CONFIGURE_DEPENDS

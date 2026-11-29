@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-enum class messageState { TYPING, FULL, WAITING, DONE };
+enum class messageState { TYPING, FULL, WAITING, DONE, IMMEDIATE };
 
 struct NineSlice
 {
@@ -54,6 +54,12 @@ class TextBox
     void Draw(Renderer& r);
     void HandleTB();
     bool isActive() const { return active; }
+
+    // TEST FUNCTION
+    void StartImmediate(const std::vector<std::vector<ColoredWord>>& inPages,
+                        const std::string& speakerName, TextBoxConfig cfg_ = {},
+                        bool hasFace_ = false, Texture2D faceTex_ = {}, Rectangle faceRect_ = {}
+    );
 
     // OPTIONS
     void setOptions(const std::vector<DialogueOption>& opts);

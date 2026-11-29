@@ -21,12 +21,16 @@ void ScreenEx1::Init()
         BME.FaceSM.texture = BME.AM.getTexture("../assets/face.png");
         BME.FaceSM.registerFace("EisenW", {0,0,16,16});
     }
+    //BME.TB.StartImmediate(BME.EUtils.processString("hello there"), "");
 
     levelmap.LoadFiles({
                     {"../assets/TOWN_visualBG.csv",MapType::VISUAL, Layer::VISUAL_BG},
                     {"../assets/TOWN_visualFG.csv",MapType::VISUAL, Layer::VISUAL_FG},
                     }, 
-                    "../assets/sprite-temp.png", 30, 20);
+                    "../assets/sprite-temp.png", 30, 20
+    );
+
+
 }
 
 void ScreenEx1::Update()

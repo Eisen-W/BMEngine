@@ -79,9 +79,10 @@ void Play::Canvas()
     else if(!game.gameNotReady) 
     {
         game.Draw(renderer);
+        BME.TB.Draw(renderer);
         renderer.RenderLayers();
     }
-    BME.TB.Draw(renderer);
+
     EndTextureMode();
 }
 

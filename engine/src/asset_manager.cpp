@@ -1,5 +1,6 @@
 #include "asset_manager.hpp"
 #include "raylib.h"
+#include "raymedia.h"
 #include <string>
 
 Texture2D& AssetManager::getTexture(const std::string& path)
@@ -81,6 +82,17 @@ Color* AssetManager::getImagePixels(const std::string& path)
     return imagePixels[path];
 }
 
+#ifdef USE_RAYMEDIA
+MediaStream& AssetManager::getMedia(const std::string& path)
+{
+    if(media.find(path) == media.end())
+    {
+        media[path] = LoadMedia(path.c_str());
+    }
+    return media[path];
+}
+#endif
+
 // function overloading
 Texture2D&  AssetManager::getTexture(const std::string& key, const Image& img)
 {
@@ -105,6 +117,7 @@ Color* AssetManager::getImagePixels(const std::string& key, const Image& img)
 
     return it->second;
 }
+
 
 // Unloading
 void AssetManager::unloadAssets()

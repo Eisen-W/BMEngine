@@ -4,6 +4,11 @@
 #include<unordered_map>
 #include <vector>
 
+#ifdef USE_RAYMEDIA
+#include "raymedia.h"
+#endif
+#include "raymedia/raymedia.h"
+
 class AssetManager{
     private: 
         std::unordered_map<std::string, Texture2D> textures;
@@ -13,6 +18,10 @@ class AssetManager{
         std::unordered_map<std::string, Model> model;
         std::unordered_map<std::string, Image> image;
         std::unordered_map<std::string, Color*> imagePixels;
+
+        #ifdef USE_RAYMEDIA
+        std::unordered_map<std::string, MediaStream> media;
+        #endif
 
         bool unloaded = false;
 
@@ -25,6 +34,10 @@ class AssetManager{
         Model&      getModel(const std::string& path);
         Image&      getImage(const std::string& path);
         Color*      getImagePixels(const std::string& path);
+
+        #ifdef USE_RAYMEDIA
+        MediaStream& getMedia(const std::string& path);
+        #endif
   
         // function overloading
         Texture2D&  getTexture(const std::string& key, const Image& img);

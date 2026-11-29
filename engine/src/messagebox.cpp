@@ -62,6 +62,7 @@ void TextBox::LoadPage(int index)
 void TextBox::Update(float dt)
 {
     if(!active) return;
+    if(msgState == messageState::IMMEDIATE) return;
     
     if(msgState == messageState::TYPING)
     {
@@ -216,6 +217,9 @@ void TextBox::Draw(Renderer& r)
                 drawColoredLine(lines[i], cfg.box.x + textOffsetX, y);
             }
             
+            if(msgState == messageState::IMMEDIATE) return;
+
+            // typing cursor draw
             if(msgState == messageState::TYPING && !currentLineWords.empty())
             {
                 float y = cfg.box.y + cfg.padding + (cfg.fontSize + 4) + (int)lines.size() * (cfg.fontSize + 4);
@@ -281,4 +285,56 @@ int TextBox::getSelectedNext() const
 {
     if(optionNexts.empty()) return 0;
     return optionNexts[selectedOption];
+}
+
+// TEST FUNCTION
+void TextBox::StartImmediate(const std::vector<std::vector<ColoredWord>>& inPages,
+                        const std::string& speakerName, TextBoxConfig cfg_,
+                        bool hasFace_, Texture2D faceTex_, Rectangle faceRect_
+)
+{
+    cfg = cfg_;
+    pages_colored = inPages;
+    currentPage = 0;
+    speaker = speakerName;
+    hasFace = hasFace_;
+    faceTexture = faceTex_;
+    faceRect = faceRect_;
+    defaultFont = GlobalFont::EngineFont(BME.AM);
+
+    if(pages_colored.empty()) return;
+
+    //build lines immediately
+    words = pages_colored[0];
+    currentWord = 0;
+    lines.clear();
+    currentLineWords.clear();
+    int boxWidth = cfg.box.width - cfg.padding * 2;
+
+    while(currentWord < (int)words.size())
+    {
+        std::string lineText;
+        for(auto& w : currentLineWords) lineText += w.text + " ";
+        std::string testText = lineText + words[currentWord].text;
+
+        Vector2 measured = MeasureTextEx(defaultFont, testText.c_str(), cfg.fontSize, cfg.spacing);
+        if(measured.x > boxWidth)
+        {
+            lines.push_back(currentLineWords);
+            currentLineWords = {words[currentWord]};
+        }
+        else 
+        {
+            currentLineWords.push_back(words[currentWord]);
+        }
+        currentWord++;
+    }
+    if(!currentLineWords.empty())
+    {
+        lines.push_back(currentLineWords);
+        currentLineWords.clear();
+    }
+
+    active = true;
+    msgState = messageState::IMMEDIATE;
 }
