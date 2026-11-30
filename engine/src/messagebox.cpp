@@ -21,7 +21,7 @@ void TextBox::Start(const std::vector<std::vector<ColoredWord>>& inPages,
                 TextBoxConfig cfg_, OptionsConfig optCfg_
 )
 {
-    defaultFont = GlobalFont::EngineFont(BME.AM);
+    cfg_.font = GlobalFont::EngineFont(BME.AM);
     speaker = "";
     pages_colored = inPages;
     currentPage = 0;
@@ -77,7 +77,7 @@ void TextBox::Update(float dt)
 
                 //std::string test = currentLine.empty() ? words[currentWord] : currentLine + " " + words[currentWord];
                 
-                Vector2 measured = MeasureTextEx(defaultFont, testText.c_str(),cfg.fontSize, cfg.spacing);
+                Vector2 measured = MeasureTextEx(cfg.font, testText.c_str(),cfg.fontSize, cfg.spacing);
                 if(measured.x > boxWdith)
                 {
                     lines.push_back(currentLineWords);
@@ -109,7 +109,7 @@ void TextBox::Update(float dt)
                 for(auto& w : currentLineWords) lineText += w.text + " ";
                 std::string testText = lineText + words[currentWord].text;
 
-                Vector2 measured = MeasureTextEx(defaultFont, testText.c_str(),cfg.fontSize, cfg.spacing);
+                Vector2 measured = MeasureTextEx(cfg.font, testText.c_str(),cfg.fontSize, cfg.spacing);
                 if(measured.x > boxWdith)
                 {
                     lines.push_back(currentLineWords);
@@ -188,7 +188,7 @@ void TextBox::Draw(Renderer& r)
             }
         
             //speaker
-            DrawTextEx(defaultFont, speaker.c_str(), {cfg.box.x + textOffsetX, cfg.box.y + cfg.padding},
+            DrawTextEx(cfg.font, speaker.c_str(), {cfg.box.x + textOffsetX, cfg.box.y + cfg.padding},
                         cfg.fontSize, cfg.spacing, WHITE);
         
             auto drawColoredLine = 
@@ -197,7 +197,7 @@ void TextBox::Draw(Renderer& r)
                     float offsetX = x;
                     for(int i = 0; i < (int)lineWords.size(); i++)
                     {
-                        DrawTextEx(defaultFont, lineWords[i].text.c_str(), 
+                        DrawTextEx(cfg.font, lineWords[i].text.c_str(), 
                         {offsetX, y}, cfg.fontSize, 
                         cfg.spacing, lineWords[i].color);
 
@@ -205,7 +205,7 @@ void TextBox::Draw(Renderer& r)
                             (i < (int)lineWords.size() - 1 ? " " : " "
                         );
 
-                        offsetX += MeasureTextEx(defaultFont, measured.c_str(), 
+                        offsetX += MeasureTextEx(cfg.font, measured.c_str(), 
                             cfg.fontSize, cfg.spacing).x;
                     }
                 };
@@ -234,13 +234,13 @@ void TextBox::Draw(Renderer& r)
                     for(int i = 0; i < (int)optionTexts.size(); i++)
                     {
                         Color col = (i == selectedOption) ? YELLOW : WHITE;
-                        DrawTextEx(defaultFont, optionTexts[i].c_str(), 
+                        DrawTextEx(cfg.font, optionTexts[i].c_str(), 
                         {cfg.box.x + textOffsetX, 
                         cfg.box.y + cfg.box.height - cfg.padding - (optionTexts.size() - i) * (cfg.fontSize + 4)},
                         cfg.fontSize, cfg.spacing, col);
                     }
                 }
-                DrawTextEx(defaultFont, "[A]",
+                DrawTextEx(cfg.font, "[A]",
                             {cfg.box.x + cfg.box.width - 40, cfg.box.y + cfg.box.height - cfg.fontSize - cfg.padding},
                             cfg.fontSize , cfg.spacing, WHITE);
             }
@@ -300,7 +300,7 @@ void TextBox::StartImmediate(const std::vector<std::vector<ColoredWord>>& inPage
     hasFace = hasFace_;
     faceTexture = faceTex_;
     faceRect = faceRect_;
-    defaultFont = GlobalFont::EngineFont(BME.AM);
+    cfg.font = GlobalFont::EngineFont(BME.AM);
 
     if(pages_colored.empty()) return;
 
@@ -317,7 +317,7 @@ void TextBox::StartImmediate(const std::vector<std::vector<ColoredWord>>& inPage
         for(auto& w : currentLineWords) lineText += w.text + " ";
         std::string testText = lineText + words[currentWord].text;
 
-        Vector2 measured = MeasureTextEx(defaultFont, testText.c_str(), cfg.fontSize, cfg.spacing);
+        Vector2 measured = MeasureTextEx(cfg.font, testText.c_str(), cfg.fontSize, cfg.spacing);
         if(measured.x > boxWidth)
         {
             lines.push_back(currentLineWords);

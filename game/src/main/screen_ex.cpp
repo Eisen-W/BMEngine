@@ -14,7 +14,7 @@
 void ScreenEx1::Init()
 {
     // Init Values
-    loadmadfiles = false;
+    loadmadfiles = true;
     if(loadmadfiles)
     {
         BME.madloader.FLoad("../assets/msg.mad");

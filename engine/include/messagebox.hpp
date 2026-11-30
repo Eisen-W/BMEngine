@@ -16,6 +16,7 @@ struct NineSlice
 
 struct TextBoxConfig
 {  
+    Font font;
     Rectangle box = {16, 340, 608, 124};
     int padding = 8;
     int spacing = 2;
@@ -69,8 +70,6 @@ class TextBox
 
     TextBoxConfig cfg;
     OptionsConfig optCfg;
-    
-    Font defaultFont = {0,0,0,0};
 
     void LoadPage(int index);
     void splitWords(const std::string& page);

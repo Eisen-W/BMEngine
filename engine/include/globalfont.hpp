@@ -2,7 +2,7 @@
 #include "asset_manager.hpp"
 #include "raylib.h"
 
-inline constexpr bool lang_JP = true;
+inline constexpr bool lang_JP = false;
 inline constexpr bool JP_Kanji = false;
 
 namespace JPFont {
