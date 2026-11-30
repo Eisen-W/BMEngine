@@ -14,6 +14,7 @@
 void ScreenEx1::Init()
 {
     // Init Values
+    Tconfig = {.font = BME.AM.getFont("../assets/pc-9800.ttf")};
     loadmadfiles = true;
     if(loadmadfiles)
     {

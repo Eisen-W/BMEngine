@@ -71,6 +71,8 @@ class TextBox
     TextBoxConfig cfg;
     OptionsConfig optCfg;
 
+    Font currentFont;
+
     void LoadPage(int index);
     void splitWords(const std::string& page);
 
