@@ -303,7 +303,7 @@ void TextBox::StartImmediate(const std::vector<std::vector<ColoredWord>>& inPage
     cfg = cfg_;
     if(IsFontValid(cfg.font)) currentFont = cfg.font;
     else currentFont = GlobalFont::EngineFont(BME.AM);
-    
+
     pages_colored = inPages;
     currentPage = 0;
     speaker = speakerName;
@@ -346,4 +346,15 @@ void TextBox::StartImmediate(const std::vector<std::vector<ColoredWord>>& inPage
 
     active = true;
     msgState = messageState::IMMEDIATE;
+}
+
+void TextBox::StopImmediate()
+{
+    if(msgState != messageState::IMMEDIATE) return;
+    active = false;
+    msgState = messageState::DONE;
+    lines.clear();
+    currentLineWords.clear();
+    words.clear();
+    pages_colored.clear();
 }

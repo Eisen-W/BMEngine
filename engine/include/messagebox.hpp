@@ -62,6 +62,8 @@ class TextBox
                         bool hasFace_ = false, Texture2D faceTex_ = {}, Rectangle faceRect_ = {}
     );
 
+    void StopImmediate();
+
     // OPTIONS
     void setOptions(const std::vector<DialogueOption>& opts);
     int getSelectedNext() const;

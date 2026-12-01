@@ -14,8 +14,7 @@
 void ScreenEx1::Init()
 {
     // Init Values
-    Tconfig = {.font = BME.AM.getFont("../assets/CourierPrime-Bold.ttf")};
-
+    
     loadmadfiles = false;
     if(loadmadfiles)
     {
@@ -23,7 +22,6 @@ void ScreenEx1::Init()
         BME.FaceSM.texture = BME.AM.getTexture("../assets/face.png");
         BME.FaceSM.registerFace("EisenW", {0,0,16,16});
     }
-    //BME.TB.StartImmediate(BME.EUtils.processString("hello there"), "");
 
     levelmap.LoadFiles({
                     {"../assets/TOWN_visualBG.csv",MapType::VISUAL, Layer::VISUAL_BG},
@@ -48,6 +46,7 @@ void ScreenEx1::Update()
     
     float dt = GetFrameTime();
     BME.TB.Update(dt);
+
     // actual update logic
     if(IsKeyPressed(KEY_D)) 
     { 
