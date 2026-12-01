@@ -14,8 +14,9 @@
 void ScreenEx1::Init()
 {
     // Init Values
-    Tconfig = {.font = BME.AM.getFont("../assets/pc-9800.ttf")};
-    loadmadfiles = true;
+    Tconfig = {.font = BME.AM.getFont("../assets/CourierPrime-Bold.ttf")};
+
+    loadmadfiles = false;
     if(loadmadfiles)
     {
         BME.madloader.FLoad("../assets/msg.mad");
@@ -72,6 +73,7 @@ void ScreenEx1::Draw(Renderer& r)
     );
 
     levelmap.Draw(r);
+    BME.TB.Draw(r);
 }
 
 // ============ SCREEN 2 ====================
