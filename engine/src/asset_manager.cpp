@@ -152,3 +152,70 @@ AssetManager::~AssetManager()
     if(!unloaded) unloadAssets();
     printf("after AM destructor\n");
 }
+
+
+// Safe Unloads
+void AssetManager::unloadTexture(const std::string& path)
+{
+    auto it = textures.find(path);
+    if(it == textures.end()) return;
+    UnloadTexture(it->second);
+    textures.erase(it);
+}
+
+void AssetManager::unloadFont(const std::string& path)
+{
+    auto it = fonts.find(path);
+    if(it == fonts.end()) return;
+    UnloadFont(it->second);
+    fonts.erase(it);
+}
+
+void AssetManager::unloadFontEx(const std::string& path, int fontSize)
+{
+    std::string key = path + "@" + std::to_string(fontSize);
+    auto it = fonts.find(key);
+    if(it == fonts.end()) return;
+    UnloadFont(it->second);
+    fonts.erase(it);
+}
+
+void AssetManager::unloadSound(const std::string& path)
+{
+    auto it = sounds.find(path);
+    if(it == sounds.end()) return;
+    UnloadSound(it->second);
+    sounds.erase(it);
+}
+
+void AssetManager::unloadMusic(const std::string& path)
+{
+    auto it = music.find(path);
+    if(it == music.end()) return;
+    UnloadMusicStream(it->second);
+    music.erase(it);
+}
+
+void AssetManager::unloadModel(const std::string& path)
+{
+    auto it = model.find(path);
+    if(it == model.end()) return;
+    UnloadModel(it->second);
+    model.erase(it);
+}
+
+void AssetManager::unloadImage(const std::string& path)
+{
+    auto it = image.find(path);
+    if(it == image.end()) return;
+    UnloadImage(it->second);
+    image.erase(it);
+}
+
+void AssetManager::unloadImagePixels(const std::string& path)
+{
+    auto it = imagePixels.find(path);
+    if(it == imagePixels.end()) return;
+    UnloadImageColors(it->second);
+    imagePixels.erase(it);
+}

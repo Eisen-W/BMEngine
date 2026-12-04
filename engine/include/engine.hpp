@@ -18,7 +18,7 @@
 #include "save_manager.hpp"
 #include "raycaster.hpp"
 
-// ENGINE VERSION: 1.0
+// ENGINE VERSION: 1.1
 
 struct Engine{
     AssetManager AM;

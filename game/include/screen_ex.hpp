@@ -5,6 +5,7 @@
 #include "engine_constants.hpp"
 
 #include "messagebox.hpp"
+#include "raylib.h"
 #include "renderer.hpp"
 #include "screen_manager.hpp"
 #include "tilemap.hpp"

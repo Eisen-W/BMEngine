@@ -3,10 +3,11 @@ drag and drop engine files and template for my games. <br>
 Visual tools and editor not included.
 ---
 Raylib version: Raylib v6.2
+Box2D version: 2.4.2
 
-Engine version: v1.0
+Engine version: Release v1.1
 
-
+> Toggle Box2D and Raymedia linking in [CMakeLists.txt](CMakeLists.txt)
 ### Docs
 - [Documentation](docs.md) <br>
 
@@ -28,9 +29,10 @@ For now it creates dialogue triggers without hardcoding it in code, simply creat
 To modify the triggers or dialogues just edit the .mad file without worrying about recompiling the game <br>
 check out [madokascript-BME documentation](madokascript-BME-docs.md) for more help.
 
+
 ### Pull madokascript updates from subtree
 ```shell
-sh engine-update-mad.sh
+sh engine-update-mad.sh     // for any contributors
 ```
 
 ### Features
@@ -52,6 +54,8 @@ sh engine-update-mad.sh
 - [x] Pixel Collision against point(Vector2) and Rectangle
 - [x] Colored words for MadokaScript Dialogues
 - [x] Generalized Text Box
+- [x] Box2D
+- [x] Raymedia
 
 ### TO-DO
 - [ ] WRITE DOCS ASAP

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.12)
-project(BlueManiacEngine)
+project(BMEngine)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 17)
@@ -52,3 +52,9 @@ endif()
 if(WIN32)
     target_link_libraries(${name} PRIVATE opengl32 gdi32 winmm raylib)
 endif()
+
+add_custom_command(TARGET ${name} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+        ${CMAKE_SOURCE_DIR}/assets
+        $<TARGET_FILE_DIR:${name}>/assets
+)

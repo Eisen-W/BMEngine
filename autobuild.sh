@@ -1,6 +1,6 @@
 #!/bin/bash
 
-rm -rf build
+find build/ -mindepth 1 -not -path 'build/assets*' -delete
 cmake -B build -S .
 cd build
 echo "using $1 cores"

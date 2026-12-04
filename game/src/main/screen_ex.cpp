@@ -14,7 +14,6 @@
 void ScreenEx1::Init()
 {
     // Init Values
-    
     loadmadfiles = false;
     if(loadmadfiles)
     {

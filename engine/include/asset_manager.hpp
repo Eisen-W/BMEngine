@@ -26,6 +26,8 @@ class AssetManager{
         bool unloaded = false;
 
     public: 
+        ~AssetManager();
+
         Texture2D&  getTexture(const std::string& path);    
         Font&       getFont(const std::string& path);
         Font&       getFontEx(const std::string& path, int FontSize, std::vector<int> codepoints);
@@ -44,5 +46,15 @@ class AssetManager{
         Color* getImagePixels(const std::string& key, const Image& img);
 
         void unloadAssets();
-        ~AssetManager();
+
+        // safe unloads to remove texture from unordered map and gpu
+        void    unloadTexture(const std::string& path);    
+        void    unloadFont(const std::string& path);
+        void    unloadFontEx(const std::string& path, int fontSize);
+        void    unloadSound(const std::string& path);
+        void    unloadMusic(const std::string& path);
+        void    unloadModel(const std::string& path);
+        void    unloadImage(const std::string& path);
+        void    unloadImagePixels(const std::string& path);
+        
 };

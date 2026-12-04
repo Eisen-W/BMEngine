@@ -1,13 +1,14 @@
 ### ChangeLog
 
-### v1.1 - DEV
+### v1.1 - LATEST RELEASE
 - Asset Manager: get texture from image
 - Asset Manager: get color from image
 - Box2D for Physics
 - Raymedia for Videos
-- Text Box: immediate message/text 
+- Text Box: immediate message/text
+- Asset Manager: safe runtime unloads 
 
-### v1.0 - RELEASE
+### v1.0 
 - fixed Display manager
 - fixed Cmouse in Mousepoint/Input Manager
 - dev configs in game.hpp
