@@ -21,6 +21,7 @@ struct MapLoad{
 struct TileInstance{
     Rectangle src;
     Vector2 pos;
+    int tilesetIndex = 0;
 };
 
 // TMX ===================================================
@@ -38,17 +39,25 @@ struct TMXObjectGroup
     std::string name;
     std::vector<TMXObject> objects;
 };
+
+struct TilesetEntry
+{
+    int firstgid;
+    std::string texturePath;
+    int tilesPerRow;
+};
+
 // ==================================================
 
 class Tilemap{
     public:
     // Old Load function removed
     void LoadFiles(std::vector<MapLoad> files, std::string TsPath, int width, int height);
-    void LoadTMX(const std::string& tmxPath);
+    void LoadTMX(const std::string& tmxPath, const std::string& texPathPrefix, const Layer&); // tmx or xml
     void Draw(Renderer& r);
     void buildDrawCache();
 
-    //HELPERS
+    // HELPERS
     TMap& getMap(const MapType id);
     TileLayer& getTileLayer(MapType mtype, Layer layer);
 
@@ -56,8 +65,14 @@ class Tilemap{
     void setTile(int x, int y, int spriteVal, Layer layer, MapType mtype);
     void updateCache(int x, int y, Layer layer, MapType mtype);
 
+    const TMXObjectGroup* getObjectGroup(const std::string& name) const;
+    
     int getMapWidth() const { return mapWidth; }
     int getMapHeight() const { return mapHeight; }
+
+    std::string tsxToTexurePath(const std::string& tsxPath, const std::string& prefix, 
+        const std::string& format = "png"
+    );
 
     std::map<MapType, MapEntry> maps;
     std::map<Layer, std::vector<TileInstance>> drawCache;
@@ -67,6 +82,7 @@ class Tilemap{
 
     private:
     std::string tilesetPath;
+    std::vector<TilesetEntry> tilesets;
 
     int mapWidth = 0;
     int mapHeight = 0;
