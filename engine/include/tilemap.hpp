@@ -23,10 +23,28 @@ struct TileInstance{
     Vector2 pos;
 };
 
+// TMX ===================================================
+struct TMXObject
+{
+    int id;
+    std::string name;
+    float x, y, width, height;
+    std::vector<Vector2> polygon;
+    bool isPolygon() const { return !polygon.empty(); }
+};
+
+struct TMXObjectGroup
+{
+    std::string name;
+    std::vector<TMXObject> objects;
+};
+// ==================================================
+
 class Tilemap{
     public:
     // Old Load function removed
     void LoadFiles(std::vector<MapLoad> files, std::string TsPath, int width, int height);
+    void LoadTMX(const std::string& tmxPath);
     void Draw(Renderer& r);
     void buildDrawCache();
 

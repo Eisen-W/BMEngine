@@ -25,3 +25,30 @@ if(IsKeyPressed(KEY_ENTER))
     );
 }
 ```
+
+### AnimController
+> NEW & BETTER
+``` cpp
+// Init
+BME.animation.addClip("walk",
+    {
+        .texturePath = "assets/Walk.png",
+        .first = 0, .last = 3,
+        .framesPerRow = 4,
+        .frameW = 32, .frameH = 32,
+        .speed = 0.2f, .loop = true
+    }
+);
+BME.animation.Play("walk");
+
+// Update
+BME.animation.Update(dt);
+
+// Draw
+r.Submit(Layer::UI, // USE any layer
+    [&]()
+    {
+        BME.animation.Draw({100, 100, 64, 64}, facingDir);
+    }
+);
+```

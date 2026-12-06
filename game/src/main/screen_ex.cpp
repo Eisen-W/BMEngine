@@ -28,8 +28,6 @@ void ScreenEx1::Init()
                     }, 
                     "../assets/sprite-temp.png", 30, 20
     );
-
-
 }
 
 void ScreenEx1::Update()
@@ -45,7 +43,9 @@ void ScreenEx1::Update()
     
     float dt = GetFrameTime();
     BME.TB.Update(dt);
+    
 
+    if(IsKeyPressed(KEY_ENTER)) facingDir *= -1;
     // actual update logic
     if(IsKeyPressed(KEY_D)) 
     { 

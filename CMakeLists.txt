@@ -13,6 +13,7 @@ file(GLOB SOURCES CONFIGURE_DEPENDS
     "engine/src/*.cpp"
     "engine/madokascript-engine/engine-mad/src/*.cpp"
     "engine/madokascript-engine/base/src/*.cpp"
+    "engine/src/vendor/*.cpp"
 
     # add game directories here like shown below
     "game/src/main/*.cpp"

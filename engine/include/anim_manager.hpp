@@ -3,6 +3,7 @@
 #include <vector>
 
 
+// OLD
 class Animation{
     public:
     enum struct anim_Type{

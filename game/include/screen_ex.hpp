@@ -20,6 +20,8 @@ class ScreenEx1 : public IScreen
     void Update() override;
     void Draw(Renderer& r) override;
 
+    int facingDir = 1;
+
     private:
     Tilemap levelmap;
     Direction dir = Direction::DOWN;

@@ -5,6 +5,7 @@
 #include "engine_constants.hpp"
 #include "raylib.h"
 #include <algorithm>
+#include <cstring>
 #include <vector>
 
 //HELPERS =============================
@@ -45,6 +46,47 @@ void Tilemap::LoadFiles(std::vector<MapLoad> files, std::string TsPath, int widt
   }
   buildDrawCache();
 }
+
+/*
+void Tilemap::LoadTMX(std::string tmxPath, std::string mapID)
+{
+  tinyxml2::XMLDocument doc;
+  doc.LoadFile(tmxPath.c_str());
+
+  tinyxml2::XMLElement* map = doc.FirstChildElement("map");
+  mapWidth = map->IntAttribute("width");
+  mapHeight = map->IntAttribute("height");
+
+  int layerIndex = 0;
+
+  for(tinyxml2::XMLElement* child = map->FirstChildElement(); child; child = child->NextSiblingElement())
+  {
+    if(strcmp(child->Name(), "tileset") == 0)
+    {
+      // store first gid
+    }
+    else if(strcmp(child->Name(), "layer") == 0)
+    {
+      tinyxml2::XMLElement* data = child->FirstChildElement("data");
+      const char* csv = data->GetText();
+
+      TileLayer tl(mapHeight, std::vector<int>(mapWidth));
+
+      int x = 0, y = 0;
+      const char* cur = csv;
+      while(*cur && y < mapHeight)
+      {
+        while(*cur == '\n' || *cur == '\r'|| *cur == ' ') cur++;
+        if(!*cur) break;
+
+        int id = 0;
+        while(*cur >= '0')
+      }
+    }
+  }
+
+}
+*/
 
 //===========================================================================================
 void Tilemap::buildDrawCache()

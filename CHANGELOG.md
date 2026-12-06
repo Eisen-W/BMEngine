@@ -1,5 +1,8 @@
-### ChangeLog
+# ChangeLog
 
+### v1.2 - DEV
+- Animations : New & Better AnimController function
+ 
 ### v1.1 - LATEST RELEASE
 - Asset Manager: get texture from image
 - Asset Manager: get color from image

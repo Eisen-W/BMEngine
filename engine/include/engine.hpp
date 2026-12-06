@@ -1,5 +1,6 @@
 #pragma once
 
+#include "animation.hpp"
 #include "asset_manager.hpp"
 #include "display_manager.hpp"
 #include "debug.hpp"
@@ -27,7 +28,7 @@ struct Engine{
     Mpoint mousepoint;
     Intro intro;
     Tilemap TM;
-    Animation Anim;
+    Animation Anim; // OLD & NOT RECOMMENDED
     TextBox TB;
     MadLoader madloader;
     EngineUtils EUtils;
@@ -38,5 +39,6 @@ struct Engine{
     Renderer renderer;
     Raycaster raycast; // just for fun because why not
     PixelCollision pxCollision;
+    AnimController animation; // NEW
 };
 extern Engine BME;
