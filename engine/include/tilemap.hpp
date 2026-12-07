@@ -56,6 +56,7 @@ class Tilemap{
     void LoadTMX(const std::string& tmxPath, const std::string& texPathPrefix, const Layer& VisualLayer); // tmx or xml
     void Draw(Renderer& r);
     void buildDrawCache();
+    void buildTMXDrawCache();
 
     // HELPERS
     TMap& getMap(const MapType id);

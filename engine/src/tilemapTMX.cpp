@@ -6,6 +6,9 @@
 #include "tinyxml2.h"
 #include <algorithm>
 #include <cctype>
+#include <cstddef>
+#include <sstream>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -139,5 +142,58 @@ void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPref
     }
 
     // object groups
+
+    objectGroups.clear();
+    for(auto* groupE1 = mapE1->FirstChildElement("objectgroup"); groupE1;
+        groupE1 = groupE1->NextSiblingElement("objectgroup")       
+    )
+    {
+        TMXObjectGroup group;
+        group.name = groupE1->Attribute("name");
+
+        for(auto* objE1 = groupE1->FirstChildElement("object"); objE1;
+            objE1 = objE1->NextSiblingElement("object")
+        )
+        {
+            TMXObject obj;
+            obj.id      = objE1->IntAttribute("id");
+            obj.name    = objE1->Attribute("name", "");
+            obj.x       = objE1->FloatAttribute("x");
+            obj.y       = objE1->FloatAttribute("y");
+            obj.width   = objE1->FloatAttribute("width", 0);
+            obj.height  = objE1->FloatAttribute("height", 0);
+
+            auto* polyE1 = objE1->FirstChildElement("polygon");
+
+            if(polyE1)
+            {
+                const char* points = polyE1->Attribute("points");
+                if(points)
+                {
+                    std::istringstream ss(points);
+                    std::string token;
+                    while(ss >> token)
+                    {
+                        size_t comma = token.find(',');
+                        if(comma == std::string::npos) continue;
+                        float px = std::stof(token.substr(0, comma));
+                        float py = std::stof(token.substr(comma + 1));
+                        obj.polygon.push_back({obj.x + px, obj.y + py});
+                    }
+                }
+            }
+
+            group.objects.push_back(obj);
+
+        }
+
+        objectGroups.push_back(group);
+    }
+
+    buildTMXDrawCache();
 }
 
+void Tilemap::buildTMXDrawCache()
+{
+
+}
