@@ -2,6 +2,8 @@
 
 ### v1.2 - DEV
 - Animations : New & Better AnimController function
+- Tilemap: New Tilemap loading for tmx/xml files
+- Tilemap: removed old csv-only files loading
  
 ### v1.1 - LATEST RELEASE
 - Asset Manager: get texture from image

@@ -56,7 +56,7 @@ void ScreenEx1::Update()
     { 
         printf("pressed D\n");
         //levelmap.destroyTile(4,6, Layer::VISUAL_BG, MapType::VISUAL);
-        //levelmap.setTile(4, 7, 2, Layer::VISUAL_BG, MapType::VISUAL);
+        levelmap.setTile(4, 6, 2, Layer::VISUAL_BG, MapType::VISUAL);
     }
 
     if(!BME.TB.isActive())

@@ -12,41 +12,10 @@
 #include <utility>
 #include <vector>
 
-// HELPERS ===========================================================================
-const TMXObjectGroup* Tilemap::getObjectGroup(const std::string& name) const
-{
-    for(auto& g : objectGroups)
-    {
-        if(g.name == name) return &g;
-    }
-    return nullptr;
-}
-
-std::string Tilemap::tsxToTexurePath(const std::string& tsxPath, 
-    const std::string& prefix, const std::string& format
-)
-{
-    size_t slash = tsxPath.find_last_of("/\\");
-    std::string filename = (slash == std::string::npos) ? tsxPath : tsxPath.substr(slash + 1);
-
-    //strip extension
-    size_t dot = filename.find_last_of('.');
-    if(dot != std::string::npos) filename = filename.substr(0, dot);
-
-    return prefix + filename + '.' + format;
-}
-
-MapType Tilemap::resolveMapType(const std::string& name)
-{
-    std::string lower = name;
-    std::transform(lower.begin(), lower.end(), lower.begin(), ::tolower);
-    if(lower.find("collision") != std::string::npos) return MapType::COLLISION;
-    if(lower.find("object") != std::string::npos) return MapType::OBJECT;
-    if(lower.find("visual") != std::string::npos) return MapType::VISUAL;
-    return MapType::VISUAL;
-}
-
-// ================================================================================================================
+/**     @see LoadTMX
+        @see buildTMXDrawCache
+        @see DrawTMX
+*/
 
 // LOAD TMX
 void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPrefix, 
