@@ -53,8 +53,9 @@ class Tilemap{
     public:
     // Old Load function removed
     void LoadFiles(std::vector<MapLoad> files, std::string TsPath, int width, int height);
-    void LoadTMX(const std::string& tmxPath, const std::string& texPathPrefix, const Layer& VisualLayer); // tmx or xml
+    void LoadTMX(const std::string& tmxPath, const std::string& texPathPrefix, Layer VisualLayer); // tmx or xml
     void Draw(Renderer& r);
+    void DrawTMX(Renderer& r);
     void buildDrawCache();
     void buildTMXDrawCache();
 

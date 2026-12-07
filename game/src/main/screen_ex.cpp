@@ -4,7 +4,6 @@
 #include "screen_ex.hpp"
 #include "constants.hpp"
 #include "engine.hpp"
-#include "engine_constants.hpp"
 #include "messagebox.hpp"
 #include "raylib.h"
 #include "renderer.hpp"
@@ -22,11 +21,17 @@ void ScreenEx1::Init()
         BME.FaceSM.registerFace("EisenW", {0,0,16,16});
     }
 
+    /*
     levelmap.LoadFiles({
                     {"../assets/TOWN_visualBG.csv",MapType::VISUAL, Layer::VISUAL_BG},
                     {"../assets/TOWN_visualFG.csv",MapType::VISUAL, Layer::VISUAL_FG},
                     }, 
                     "../assets/sprite-temp.png", 30, 20
+    );
+    */
+
+    levelmap.LoadTMX("assets/BME-default.tmx", "assets/", 
+        Layer::VISUAL_BG
     );
 }
 
@@ -50,8 +55,8 @@ void ScreenEx1::Update()
     if(IsKeyPressed(KEY_D)) 
     { 
         printf("pressed D\n");
-        levelmap.destroyTile(4,6, Layer::VISUAL_BG, MapType::VISUAL);
-        levelmap.setTile(4, 7, 2, Layer::VISUAL_BG, MapType::VISUAL);
+        //levelmap.destroyTile(4,6, Layer::VISUAL_BG, MapType::VISUAL);
+        //levelmap.setTile(4, 7, 2, Layer::VISUAL_BG, MapType::VISUAL);
     }
 
     if(!BME.TB.isActive())
@@ -70,7 +75,7 @@ void ScreenEx1::Draw(Renderer& r)
         }
     );
 
-    levelmap.Draw(r);
+    levelmap.DrawTMX(r);
     BME.TB.Draw(r);
 }
 

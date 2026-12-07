@@ -22,7 +22,9 @@ const TMXObjectGroup* Tilemap::getObjectGroup(const std::string& name) const
     return nullptr;
 }
 
-std::string tsxToTexurePath(const std::string& tsxPath, const std::string& prefix, const std::string& format)
+std::string Tilemap::tsxToTexurePath(const std::string& tsxPath, 
+    const std::string& prefix, const std::string& format
+)
 {
     size_t slash = tsxPath.find_last_of("/\\");
     std::string filename = (slash == std::string::npos) ? tsxPath : tsxPath.substr(slash + 1);
@@ -40,13 +42,15 @@ MapType Tilemap::resolveMapType(const std::string& name)
     std::transform(lower.begin(), lower.end(), lower.begin(), ::tolower);
     if(lower.find("collision") != std::string::npos) return MapType::COLLISION;
     if(lower.find("object") != std::string::npos) return MapType::OBJECT;
+    if(lower.find("visual") != std::string::npos) return MapType::VISUAL;
     return MapType::VISUAL;
 }
 
 // ================================================================================================================
 
 // LOAD TMX
-void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPrefix, const Layer& visualLayer)
+void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPrefix, 
+    Layer visualLayer)
 {
     tinyxml2::XMLDocument doc;
     if(doc.LoadFile(tmxPath.c_str()) != tinyxml2::XML_SUCCESS)
@@ -69,6 +73,7 @@ void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPref
     {
         TilesetEntry entry;
         int firstgid = ts->IntAttribute("firstgid");
+        entry.firstgid = ts->IntAttribute("firstgid");
         entry.texturePath = tsxToTexurePath(ts->Attribute("source"), texPathPrefix);
         Texture2D& tex = BME.AM.getTexture(entry.texturePath);
         entry.tilesPerRow = tex.width / TILE_SIZE;
@@ -124,14 +129,14 @@ void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPref
 
         while(*p && y < mapHeight)
         {
-            while(*p == '\n' || *p == 'r' || *p == ' ') p++;
+            while(*p == '\n' || *p == '\r' || *p == ' ') p++;
             if(!*p) break;
 
             int gid = 0;
             while(*p >= '0' && *p <= '9') gid = gid * 10 + (*p++ - '0');
 
             auto [localID, TsxIdx] = remapGID(gid);
-            tl[x][y] = localID;
+            tl[y][x] = localID;
 
             x++;
             if(x >= mapWidth) { x = 0; y++; }
@@ -195,5 +200,47 @@ void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPref
 
 void Tilemap::buildTMXDrawCache()
 {
+    drawCache.clear();
 
+    for(auto& [MapType, entry] : maps)
+    {
+        for(auto& [layer, tileLayer] : entry.data)
+        {
+            for(int y = 0; y < mapHeight; y++)
+            {
+                for(int x = 0; x < mapWidth; x++)
+                {
+                    int localID = tileLayer[y][x];
+                    if(localID < 0) continue;
+
+                    // for single tileset
+                    int tsIdx = 0;
+
+                    TileInstance tile;
+                    tile.tilesetIndex = tsIdx;
+
+                    tile.src = {
+                        (float)((localID % tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
+                        (float)((localID / tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
+                        (float)TILE_SIZE, (float)TILE_SIZE
+                    };
+                    
+                    tile.pos = {(float)(x * TILE_SIZE), (float)(y * TILE_SIZE)};
+                    drawCache[layer].push_back(tile);
+                }
+            }
+        }
+    }
+}
+
+void Tilemap::DrawTMX(Renderer& r)
+{
+    for(auto& [layer, tiles] : drawCache)
+    {
+        for(auto& tile : tiles)
+        {
+            Texture2D& tex = BME.AM.getTexture(tilesets[tile.tilesetIndex].texturePath);
+            r.SubmitTexture(tex, tile.src, tile.pos, layer);
+        }
+    }
 }
