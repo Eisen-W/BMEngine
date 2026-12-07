@@ -53,7 +53,7 @@ class Tilemap{
     public:
     // Old Load function removed
     void LoadFiles(std::vector<MapLoad> files, std::string TsPath, int width, int height);
-    void LoadTMX(const std::string& tmxPath, const std::string& texPathPrefix, const Layer&); // tmx or xml
+    void LoadTMX(const std::string& tmxPath, const std::string& texPathPrefix, const Layer& VisualLayer); // tmx or xml
     void Draw(Renderer& r);
     void buildDrawCache();
 
@@ -70,10 +70,7 @@ class Tilemap{
     int getMapWidth() const { return mapWidth; }
     int getMapHeight() const { return mapHeight; }
 
-    std::string tsxToTexurePath(const std::string& tsxPath, const std::string& prefix, 
-        const std::string& format = "png"
-    );
-
+    
     std::map<MapType, MapEntry> maps;
     std::map<Layer, std::vector<TileInstance>> drawCache;
 
@@ -83,8 +80,15 @@ class Tilemap{
     private:
     std::string tilesetPath;
     std::vector<TilesetEntry> tilesets;
-
+    std::vector<TMXObjectGroup> objectGroups;
+    
     int mapWidth = 0;
     int mapHeight = 0;
     int tilesPerRow = 0;
+
+    std::string tsxToTexurePath(const std::string& tsxPath, const std::string& prefix, 
+        const std::string& format = "png"
+    );
+
+    MapType resolveMapType(const std::string& name);
 };
