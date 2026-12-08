@@ -1,4 +1,7 @@
+#include "constants.hpp"
+#include "raylib.h"
 #include "tilemap.hpp"
+#include <cstdio>
 
 // HELPER FUNCTIONS
 
@@ -51,6 +54,7 @@ TileLayer& Tilemap::getTileLayer(MapType mtype, Layer layer)
 
 void Tilemap::updateCache(int x, int y, Layer layer, MapType mtype)
 {
+  if(tilesets.empty()) return;
 
   // Remove existing entry at this world pos
   auto& tiles = drawCache[layer];
@@ -68,18 +72,20 @@ void Tilemap::updateCache(int x, int y, Layer layer, MapType mtype)
   // look up tile id
   auto& layers = getMap(mtype);
   auto it = layers.find(layer);
-  if(it == layers.end()) {return;}
+  if(it == layers.end()) { printf("layer not found\n"); return; }
   
   const int localID = it->second[y][x];
   if(localID < 0) {return;}
 
   // build new instance
   int tsIdx = 0;
-  TileInstance tile;
 
-  tile.src = {
-    static_cast<float>((localID % tilesPerRow) * TILE_SIZE),
-    static_cast<float>((localID / tilesPerRow) * TILE_SIZE),
+  TileInstance tile;
+  tile.tilesetIndex = tsIdx;
+
+  tile.src = Rectangle{
+    static_cast<float>((localID % tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
+    static_cast<float>((localID / tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
     static_cast<float>(TILE_SIZE),
     static_cast<float>(TILE_SIZE)
   };
