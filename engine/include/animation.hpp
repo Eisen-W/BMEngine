@@ -41,12 +41,13 @@ class AnimController
 
     bool isFinished() const { return state.finished; }
     const std::string& current() const {return currentName; }
+    
+    Rectangle getFrame() const;
 
     private:
     std::unordered_map<std::string, AnimClip> clips;
     AnimState state;
     std::string currentName;
 
-    Rectangle getFrame() const;
 
 };

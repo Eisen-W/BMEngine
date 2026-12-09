@@ -67,8 +67,6 @@ void AnimController::Draw(Rectangle dest, int dir, Vector2 origin,
     DrawTexturePro(tex, src, dest, origin, rotation, tint);
 }
 
-
-// PRIVATE
 Rectangle AnimController::getFrame() const
 {
     const auto& c = state.clip;
