@@ -219,3 +219,17 @@ void AssetManager::unloadImagePixels(const std::string& path)
     UnloadImageColors(it->second);
     imagePixels.erase(it);
 }
+
+// unload function overloading
+void AssetManager::unloadImage(const Image* img)
+{
+    if(!img) return;
+    for(auto it = image.begin(); it != image.end(); ++it)
+    {
+        if(&it->second == img)
+        {
+            image.erase(it);
+            return;
+        }
+    }
+}

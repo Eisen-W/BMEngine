@@ -57,4 +57,7 @@ class AssetManager{
         void    unloadImage(const std::string& path);
         void    unloadImagePixels(const std::string& path);
         
+        // unload function overloading
+        void unloadImage(const Image* img);
+        // will add more later on
 };
