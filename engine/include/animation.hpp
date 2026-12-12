@@ -44,6 +44,10 @@ class AnimController
     
     Rectangle getFrame() const;
 
+    const AnimClip* getClipInfo(const std::string& name) const;
+    const AnimClip* getCurrentClip() const;
+    int getCurrentFrame() const {return state.current; }
+
     private:
     std::unordered_map<std::string, AnimClip> clips;
     AnimState state;

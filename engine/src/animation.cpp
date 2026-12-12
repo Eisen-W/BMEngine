@@ -81,3 +81,16 @@ Rectangle AnimController::getFrame() const
 
     return Rectangle{(float)x, (float)y, (float)c.frameW, (float)c.frameH};
 }
+
+// getters
+const AnimClip* AnimController::getClipInfo(const std::string& name) const
+{
+    auto it = clips.find(name);
+    return it != clips.end() ? &it->second : nullptr;
+}
+
+const AnimClip* AnimController::getCurrentClip() const
+{
+    if(currentName.empty()) return nullptr;
+    return &state.clip;
+}
