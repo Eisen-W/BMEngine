@@ -228,6 +228,7 @@ void AssetManager::unloadImage(const Image* img)
     {
         if(&it->second == img)
         {
+            UnloadImage(*img);
             image.erase(it);
             return;
         }
