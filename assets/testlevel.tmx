@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="10" height="10" tilewidth="32" tileheight="32" infinite="0" nextlayerid="3" nextobjectid="1">
+ <tileset firstgid="1" source="../sprite-temp.tsx"/>
+ <tileset firstgid="7" source="../coltiles.tsx"/>
+ <layer id="2" name="collision" width="10" height="10">
+  <data encoding="csv">
+7,7,7,7,7,7,7,7,7,7,
+7,7,7,7,7,7,7,7,7,7,
+7,7,0,0,0,0,0,7,7,7,
+7,7,0,0,0,0,0,0,7,7,
+7,7,0,0,0,0,0,0,7,7,
+7,7,0,0,0,0,0,0,7,7,
+7,7,0,0,0,0,0,0,7,7,
+7,7,0,0,0,0,0,0,7,7,
+7,7,7,7,7,7,7,7,7,7,
+7,7,7,7,7,7,7,7,7,7
+</data>
+ </layer>
+ <layer id="1" name="visual" width="10" height="10">
+  <data encoding="csv">
+1,1,1,1,1,1,1,1,1,1,
+1,4,4,4,4,4,4,4,4,1,
+1,4,0,0,0,0,0,4,4,1,
+1,4,0,0,0,0,0,0,4,1,
+1,4,0,0,0,0,0,0,4,1,
+1,4,0,0,0,0,0,0,4,1,
+1,4,0,0,0,0,0,0,4,1,
+1,4,0,0,0,0,0,0,4,1,
+1,4,4,4,4,4,4,4,4,1,
+1,1,1,1,1,4,4,4,4,1
+</data>
+ </layer>
+</map>

@@ -1,4 +1,5 @@
 #include "constants.hpp"
+#include "engine_constants.hpp"
 #include "raylib.h"
 #include "tilemap.hpp"
 #include <cstdio>
@@ -74,18 +75,17 @@ void Tilemap::updateCache(int x, int y, Layer layer, MapType mtype)
   auto it = layers.find(layer);
   if(it == layers.end()) { printf("layer not found\n"); return; }
   
-  const int localID = it->second[y][x];
-  if(localID < 0) {return;}
+  const TileCell cell = it->second[y][x];
+  if(cell.localID < 0) {return;}
+  int tsIdx = cell.tsxIDX;
 
   // build new instance
-  int tsIdx = 0;
-
   TileInstance tile;
   tile.tilesetIndex = tsIdx;
 
   tile.src = Rectangle{
-    static_cast<float>((localID % tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
-    static_cast<float>((localID / tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
+    static_cast<float>((cell.localID % tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
+    static_cast<float>((cell.localID / tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
     static_cast<float>(TILE_SIZE),
     static_cast<float>(TILE_SIZE)
   };
@@ -112,12 +112,12 @@ void Tilemap::destroyTile(int x, int y, Layer layer, MapType mtype)
 
   auto& currentLayer = it->second;
 
-  if(currentLayer[y][x] == -1) {return;}
-  currentLayer[y][x] = -1;
+  if(currentLayer[y][x].localID == -1) {return;}
+  currentLayer[y][x] = {-1,-1};
   updateCache(x, y, layer, mtype);
 }
 
-void Tilemap::setTile(int x, int y, int spriteVal, Layer layer, MapType mtype)
+void Tilemap::setTile(int x, int y, int spriteVal, Layer layer, MapType mtype, int tsIdx)
 {
   if(x < 0 || y < 0 || x >= mapWidth || y >= mapHeight) {return;}
 
@@ -131,8 +131,9 @@ void Tilemap::setTile(int x, int y, int spriteVal, Layer layer, MapType mtype)
   }
 
   auto& currentLayer = it->second;
+  TileCell newCell{spriteVal, tsIdx};
 
-  if(currentLayer[y][x] == spriteVal) {return;}
-  currentLayer[y][x] = spriteVal;
+  if(currentLayer[y][x].localID == spriteVal && currentLayer[y][x].tsxIDX == tsIdx) {return;}
+  currentLayer[y][x] = newCell;
   updateCache(x, y, layer, mtype);
 }

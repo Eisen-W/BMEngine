@@ -12,7 +12,7 @@ struct DevConfigs
 struct GameCanvasConfigs
 {
     int cWidth = 640;
-    int cHeight = 480;
+    int cHeight = 360;
     std::string gameCanvasName = "gamecanvas"; 
 };
 // ======================================================

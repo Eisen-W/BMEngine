@@ -92,7 +92,8 @@ void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPref
         const char* csv = dataE1->GetText();
         if(!csv) continue;
 
-        TileLayer tl(mapHeight, std::vector<int>(mapWidth, -1));
+        // parse tile layer
+        TileLayer tl(mapHeight, std::vector<TileCell>(mapWidth)); // default {-1,-1} per cell
         int x = 0, y = 0;
         const char* p = csv;
 
@@ -105,7 +106,7 @@ void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPref
             while(*p >= '0' && *p <= '9') gid = gid * 10 + (*p++ - '0');
 
             auto [localID, TsxIdx] = remapGID(gid);
-            tl[y][x] = localID;
+            tl[y][x] = {localID, TsxIdx};
 
             x++;
             if(x >= mapWidth) { x = 0; y++; }
@@ -179,18 +180,17 @@ void Tilemap::buildTMXDrawCache()
             {
                 for(int x = 0; x < mapWidth; x++)
                 {
-                    int localID = tileLayer[y][x];
-                    if(localID < 0) continue;
+                    TileCell cell = tileLayer[y][x];
+                    if(cell.localID < 0) continue;
 
-                    // for single tileset
-                    int tsIdx = 0;
+                    int tsIdx = cell.tsxIDX;
 
                     TileInstance tile;
                     tile.tilesetIndex = tsIdx;
 
                     tile.src = {
-                        (float)((localID % tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
-                        (float)((localID / tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
+                        (float)((cell.localID % tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
+                        (float)((cell.localID / tilesets[tsIdx].tilesPerRow) * TILE_SIZE),
                         (float)TILE_SIZE, (float)TILE_SIZE
                     };
                     

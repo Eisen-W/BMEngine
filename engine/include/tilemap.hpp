@@ -61,7 +61,7 @@ class Tilemap{
     TileLayer& getTileLayer(MapType mtype, Layer layer);
 
     void destroyTile(int x, int y, Layer layer, MapType mtype = MapType::COLLISION);
-    void setTile(int x, int y, int spriteVal, Layer layer, MapType mtype);
+    void setTile(int x, int y, int spriteVal, Layer layer, MapType mtype, int tsIdx = 0);
     void updateCache(int x, int y, Layer layer, MapType mtype);
 
     const TMXObjectGroup* getObjectGroup(const std::string& name) const;

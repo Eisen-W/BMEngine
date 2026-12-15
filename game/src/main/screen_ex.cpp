@@ -31,7 +31,7 @@ void ScreenEx1::Init()
     );
     */
 
-    levelmap.LoadTMX("assets/BME-default.tmx", "assets/", 
+    levelmap.LoadTMX("assets/testlevel.tmx", "assets/", 
         Layer::VISUAL_BG
     );
 }
