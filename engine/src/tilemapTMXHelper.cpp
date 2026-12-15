@@ -137,3 +137,29 @@ void Tilemap::setTile(int x, int y, int spriteVal, Layer layer, MapType mtype, i
   currentLayer[y][x] = newCell;
   updateCache(x, y, layer, mtype);
 }
+
+TileCell Tilemap::getTileAt(int x, int y, MapType mtype, Layer layer)
+{
+  if(x < 0 || y < 0 || x >= mapWidth || y >= mapHeight) return {-1,-1};
+
+  auto& layers = getMap(mtype);
+  auto it = layers.find(layer);
+  if(it == layers.end()) return {-1,-1};
+
+  return it->second[y][x];
+}
+
+bool Tilemap::hasTile(int x, int y, MapType mtype, Layer layer)
+{
+  return getTileAt(x,y,mtype,layer).localID >= 0;
+}
+
+// for testing
+int Tilemap::findTilesetIndex(const std::string& texturePath) const
+{
+  for(int i = 0; i < (int)tilesets.size(); i++)
+  {
+    if(tilesets[i].texturePath == texturePath) return i;
+  }
+  return -1;
+}

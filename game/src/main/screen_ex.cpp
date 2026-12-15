@@ -56,8 +56,8 @@ void ScreenEx1::Update()
     if(IsKeyPressed(KEY_D)) 
     { 
         printf("pressed D\n");
-        levelmap.destroyTile(4,6, Layer::VISUAL_BG, MapType::VISUAL);
-        levelmap.setTile(3,6, 1, Layer::VISUAL_BG, MapType::VISUAL);
+        levelmap.destroyTile(4,6, levelmap.getVisualLayer(), MapType::VISUAL);
+        levelmap.setTile(3,6, 1, levelmap.getVisualLayer(), MapType::VISUAL);
     }
 
     if(!BME.TB.isActive())

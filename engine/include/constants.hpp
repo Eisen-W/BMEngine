@@ -11,6 +11,10 @@ enum struct GameState { TITLE, PLAY, MENU, MESSAGE };
 extern GameState gamestate;
 
 enum struct Layer : int{
+    COLLIDABLES = -1,   // NOT FOR DRAWING AND DO NOT TOUCH, all collision tiles sit here by default
+                        // Use this to check for collisions    
+
+    // FOR DRAWING
     BACKGROUND = 0,
     VISUAL_BG = 1,
     OBJECT = 2,

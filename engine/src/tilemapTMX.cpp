@@ -21,6 +21,8 @@
 void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPrefix, 
     Layer visualLayer)
 {
+    visualLayer_ = visualLayer;
+
     tinyxml2::XMLDocument doc;
     if(doc.LoadFile(tmxPath.c_str()) != tinyxml2::XML_SUCCESS)
     {
@@ -49,22 +51,25 @@ void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPref
         tilesets.push_back(entry);
     }
 
-    // sort descending to find which tileset gid belongs to
-    std::sort(tilesets.begin(), tilesets.end(),
-        [](const TilesetEntry& a, const TilesetEntry& b)
+    // new sort
+    std::vector<int> sortedOrder(tilesets.size());
+    for(int i = 0; i < (int)tilesets.size(); i++) sortedOrder[i] = i;
+
+    std::sort(sortedOrder.begin(), sortedOrder.end(),
+        [&](int a, int b)
         {
-            return a.firstgid > b.firstgid;
+            return tilesets[a].firstgid > tilesets[b].firstgid;
         }
     );
 
     auto remapGID = [&](int gid) -> std::pair<int, int>
     {
         if(gid <= 0) return {-1, -1};
-        for(int i = 0; i < (int)tilesets.size(); i++)
+        for(int idx : sortedOrder)
         {
-            if(gid >= tilesets[i].firstgid)
+            if(gid >= tilesets[idx].firstgid)
             {
-                return {gid - tilesets[i].firstgid, i};
+                return {gid - tilesets[idx].firstgid, idx};
             }
         }
         return {-1, -1};
@@ -84,7 +89,7 @@ void Tilemap::LoadTMX(const std::string& tmxPath, const std::string& texPathPref
         Layer layer;
 
         if(mtype == MapType::VISUAL) layer = visualLayer;
-        else layer = Layer::BACKGROUND;
+        else layer = Layer::COLLIDABLES;
         // ===================================================
 
         auto* dataE1 = layerE1->FirstChildElement("data");
@@ -174,8 +179,12 @@ void Tilemap::buildTMXDrawCache()
 
     for(auto& [MapType, entry] : maps)
     {
+        if(MapType != MapType::VISUAL) continue;
+
         for(auto& [layer, tileLayer] : entry.data)
         {
+            if(layer == Layer::COLLIDABLES) continue;
+
             for(int y = 0; y < mapHeight; y++)
             {
                 for(int x = 0; x < mapWidth; x++)

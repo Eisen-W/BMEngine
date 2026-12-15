@@ -63,11 +63,16 @@ class Tilemap{
     void destroyTile(int x, int y, Layer layer, MapType mtype = MapType::COLLISION);
     void setTile(int x, int y, int spriteVal, Layer layer, MapType mtype, int tsIdx = 0);
     void updateCache(int x, int y, Layer layer, MapType mtype);
+    TileCell getTileAt(int x, int y, MapType mtype, Layer layer);
+    bool hasTile(int x, int y, MapType mtype, Layer layer);
 
+    int findTilesetIndex(const std::string& texturePath) const;
+    
     const TMXObjectGroup* getObjectGroup(const std::string& name) const;
     
     int getMapWidth() const { return mapWidth; }
     int getMapHeight() const { return mapHeight; }
+    Layer getVisualLayer() const { return visualLayer_; }
 
     
     std::map<MapType, MapEntry> maps;
@@ -80,6 +85,7 @@ class Tilemap{
     std::string tilesetPath;
     std::vector<TilesetEntry> tilesets;
     std::vector<TMXObjectGroup> objectGroups;
+    Layer visualLayer_;
     
     int mapWidth = 0;
     int mapHeight = 0;
