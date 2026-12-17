@@ -54,6 +54,8 @@ class MadLoader{
     
     void syncToMaster();
 
+    void clearMovableState(const char* path);
+
     private:
     Interpreter core_interp;
     DialogueInterpreter dialogue_interp;

@@ -344,3 +344,12 @@ void MadLoader::syncToMaster()
         masterMoveableState[key] = interact_interp.getMoveableDestIndex(mv.id);
     }
 }
+
+void MadLoader::clearMovableState(const char* path)
+{
+    for(auto it = masterMoveableState.begin(); it != masterMoveableState.end(); )
+    {
+        if(it->first.levelPath == path) it = masterMoveableState.erase(it);
+        else ++it;
+    }
+}
