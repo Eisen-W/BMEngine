@@ -24,7 +24,7 @@ struct StateKeyHash{
 
 class MadLoader{
     public:
-    void FLoad(const char* madfile); // File Load
+    void FLoad(const char* madfile, bool restoreState = true); // File Load
 
     // dialogue passthrough
     const std::vector<DialogueData>& getDialogueBlocks() const;

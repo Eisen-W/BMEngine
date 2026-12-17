@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-void MadLoader::FLoad(const char* madfile)
+void MadLoader::FLoad(const char* madfile, bool restoreState)
 {
     
     std::string filename(madfile);
@@ -19,7 +19,7 @@ void MadLoader::FLoad(const char* madfile)
         exit(1);
     }
 
-    syncToMaster();
+    if(restoreState) syncToMaster();
     currentLevelPath = madfile;
     FILE* f = fopen(madfile, "r");
     if(!f)
@@ -45,9 +45,6 @@ void MadLoader::FLoad(const char* madfile)
 
     free(src);
 
-    // was calling core_statements twice, first in DialogueInterpreter load and second here
-    //for(auto* node : result.core_statements) core_interp.exec_node(node);
-
     dialogue_interp.load(result, core_interp);
     interact_interp.load(result, core_interp);
 
@@ -71,15 +68,21 @@ void MadLoader::FLoad(const char* madfile)
             interact_interp.setSwitcherState(sw.id, it->second);
         }
     }
-
-    for(auto& mv : interact_interp.getMoveablesMutable())
+    
+    if(restoreState)
     {
-        StateKey key{currentLevelPath, mv.id};
-        auto it = masterMoveableState.find(key);
-        if(it != masterMoveableState.end())
+        for(auto& mv : interact_interp.getMoveablesMutable())
         {
-            interact_interp.setMoveableDestIndex(mv.id, it->second);
+            StateKey key{currentLevelPath, mv.id};
+            auto it = masterMoveableState.find(key);
+            if(it != masterMoveableState.end())
+            {
+                interact_interp.setMoveableDestIndex(mv.id, it->second);
+            }
         }
+    }
+    else {
+        clearMovableState(madfile);
     }
     // =============================================================================
 
